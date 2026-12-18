@@ -2,6 +2,7 @@ using System.Windows;
 using LabelDiffTool.App.Services;
 using LabelDiffTool.App.ViewModels;
 using LabelDiffTool.Core.Translation;
+using WpfKit.Windows;
 
 namespace LabelDiffTool.App;
 
@@ -18,6 +19,7 @@ public partial class App : Application
         var viewModel = new MainViewModel(dialogs, translator);
 
         var window = new MainWindow { DataContext = viewModel };
+        window.RememberPlacement(AppSettings.Open(), s => s.Window, (s, p) => s.Window = p);
         window.Show();
     }
 }

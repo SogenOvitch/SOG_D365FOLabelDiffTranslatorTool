@@ -11,6 +11,8 @@
 
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <!-- Dark theme, settings file and window placement shared by the author's WPF tools. -->
+    <PackageReference Include="WpfKit" Version="1.0.0" />
   </ItemGroup>
 
   <ItemGroup>

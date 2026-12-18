@@ -59,7 +59,7 @@ The label file format, ids and languages come from the
 LabelDiffTool/
 ├─ src/
 │  ├─ LabelDiffTool.Core/     File model, comparison, translation (no UI; N-file capable)
-│  └─ LabelDiffTool.App/      WPF UI (MVVM) + dark theme
+│  └─ LabelDiffTool.App/      WPF UI (MVVM); dark theme, settings and window placement from WpfKit
 ├─ tests/
 │  └─ LabelDiffTool.Tests/    xUnit tests (parser, comparer, writer, batcher, translation service)
 └─ samples/                   Example EN/FR label files
@@ -89,6 +89,13 @@ dotnet test
 ```
 
 Requires the **.NET 8 SDK** with the Windows desktop workload (WPF).
+
+`.\publish.ps1` builds `publish\single\LabelDiffTool.App.exe`: one self-contained file (win-x64) that runs without .NET
+installed, plus the same as a zipped folder for machines that block programs unpacking to `%TEMP%`.
+
+The dark theme comes from the [WpfKit](https://www.nuget.org/packages/WpfKit) package, shared with the author's other
+WPF tools. The window opens where it was closed, at the same size, maximized or not (kept in
+`%APPDATA%\LabelDiffTool\settings.json`; a monitor that is gone opens it centred).
 
 ## Swapping the translation engine
 
